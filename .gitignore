@@ -1,0 +1,25 @@
+# Dependencies — GitHub बाट clone गरेपछि `bun install` ले फेरि बन्छ।
+node_modules/
+standalone/node_modules/
+
+# Local data — कहिल्यै GitHub मा नपठाउने!
+# app.db भित्र accounts र password hashes हुन्छन्; data/ मा uploaded
+# note files र database बस्छन्। Deploy भएको app ले आफ्नै नयाँ database बनाउँछ।
+app.db
+app.db-shm
+app.db-wal
+data/
+.env
+
+# Muse का internal build folders
+.space-build/
+.space-build-cvm/
+.harness/
+audits/
+client/dist-cvm/
+
+# NOTE: client/dist र server/dist जानाजान commit गरिन्छ — Render ले यही
+# prebuilt files serve गर्छ, server त्यहाँबाट फेरि build हुँदैन।
+
+*.log
+.DS_Store
