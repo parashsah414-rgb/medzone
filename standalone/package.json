@@ -1,0 +1,1 @@
+{"dependencies":{"drizzle-orm":"0.45.2"},"description":"Standalone Bun server for MEDZONE: serves client/dist, answers POST /actions, SQLite database + local file storage.","name":"medzone-standalone","private":true,"scripts":{"start":"bun server.ts"},"type":"module"}
