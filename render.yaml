@@ -1,0 +1,31 @@
+# MEDZONE — Render Blueprint.
+#
+# यसरी प्रयोग गर्ने: Render dashboard → New + → Blueprint → यो GitHub
+# repository रोज्ने → Apply. Render ले यो file पढेर Web Service आफैं बनाउँछ।
+# अथवा: New + → Web Service → यही repository → Runtime: Docker (Dockerfile ले
+# सबै गर्छ, Build/Start command हातले राख्नु पर्दैन)।
+#
+# Note: Free plan मा disk temporary हुन्छ — service restart वा redeploy हुँदा
+# database र uploaded files हराउन सक्छन्। Data permanent राख्न तलको disk
+# खण्ड uncomment गरेर plan starter मा जानुहोस् (README.md मा विवरण छ)।
+
+services:
+  - type: web
+    name: medzone
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/data/app.db
+      - key: UPLOADS_DIR
+        value: /app/data/uploads
+    # --- Permanent data चाहियो भने (paid): माथि plan: starter गर्ने र तलको
+    # --- disk खण्ड uncomment गर्ने।
+    # disk:
+    #   name: medzone-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
